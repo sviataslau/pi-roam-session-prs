@@ -3,6 +3,8 @@
 A Pi Roam plugin. It lists the GitHub pull requests a session's agent made or mentioned under the session's row in the
 left rail, as a short tree. Each line shows the pull request's state, number and title.
 
+![A session's pull requests as a tree under its row in the rail: two open, one closed, one draft, two merged](docs/rail.png)
+
 - Open pull requests are green, drafts are grey, merged ones are purple and closed ones are red.
 - Click a line to open the pull request on GitHub.
 - Point at a line and click the cross to take it off the list. It comes back if the agent names it again.
