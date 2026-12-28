@@ -1,0 +1,8 @@
+{
+	"$schema": "https://pi.dev/schemas/pi-roam-plugin.schema.json",
+	"name": "session.prs",
+	"version": "0.1.0",
+	"title": "Session pull requests",
+	"description": "The GitHub pull requests a session's agent created or mentioned, listed under the session's row in the coding rail with their state from the gh CLI, kept up to date.",
+	"requires": ["pi.harness"]
+}

@@ -1,0 +1,175 @@
+/* A session's pull requests under its row in the coding rail, a short tree hanging off the session's name: one line each, its state's mark in the state's colour,
+   its number, its title. Colours and type are Pi's own tokens, so a theme carries over. */
+.list {
+	/* Where the session's name starts: the rail indents a row by its depth (`--rail-depth`, its block's). */
+	--name-start: calc(var(--rail-row-start, 16px) + var(--rail-depth, 0) * var(--rail-step, 0px));
+
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	margin: 2px 0 6px;
+	padding-inline: calc(var(--name-start) + 14px) 4px;
+}
+
+/* The tree's trunk, from under the session's name to the last line (the background jobs plugin's tree, continued). */
+.list::before {
+	content: "";
+	position: absolute;
+	inset-block: 0 13px;
+	inset-inline-start: calc(var(--name-start) + 5px);
+	width: 1px;
+	background: var(--semantic-color-border-secondary, currentColor);
+	opacity: 0.9;
+}
+
+/* With the line that shows the rest, the trunk ends at that line. */
+.list:has(> .more)::before {
+	inset-block-end: 12px;
+}
+
+.pr {
+	position: relative;
+	display: flex;
+	align-items: center;
+	min-width: 0;
+	height: 26px;
+	border-radius: 6px;
+	color: var(--semantic-color-text-secondary, inherit);
+	font-size: 12.5px;
+	line-height: 1;
+}
+
+/* A line's branch off the trunk. */
+.pr::before,
+.more::before {
+	content: "";
+	position: absolute;
+	inset-inline-start: -9px;
+	top: 50%;
+	width: 8px;
+	height: 1px;
+	background: var(--semantic-color-border-secondary, currentColor);
+	opacity: 0.9;
+}
+
+.pr:hover,
+.pr:focus-within {
+	background: var(--semantic-color-background-fill-ghost-neutral-hover, transparent);
+	color: var(--semantic-color-text-primary, inherit);
+}
+
+.link {
+	display: flex;
+	flex: 1;
+	align-items: center;
+	gap: 7px;
+	min-width: 0;
+	height: 100%;
+	padding-inline: 6px 8px;
+	border-radius: inherit;
+	color: inherit;
+	text-decoration: none;
+}
+
+.link:focus-visible {
+	outline: 2px solid var(--semantic-color-focus-ring, currentColor);
+	outline-offset: -2px;
+}
+
+.mark {
+	flex: none;
+	display: grid;
+	place-items: center;
+	width: 14px;
+	height: 14px;
+}
+
+.mark svg {
+	width: 14px;
+	height: 14px;
+}
+
+.number {
+	flex: none;
+	font-variant-numeric: tabular-nums;
+	opacity: 0.85;
+}
+
+.title {
+	flex: 1;
+	min-width: 0;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+/* GitHub's own colours for the states: open green, a draft grey, merged purple, closed red. */
+.open .mark {
+	color: var(--semantic-color-text-positive, #1a7f37);
+}
+
+.draft .mark,
+.unknown .mark {
+	color: var(--semantic-color-text-secondary, #6e7781);
+}
+
+.unknown .mark {
+	opacity: 0.6;
+}
+
+.merged .mark {
+	color: var(--instrument-violet, var(--primitive-color-amethyst-violet-500, #8250df));
+}
+
+.closed .mark {
+	color: var(--semantic-color-text-negative, #cf222e);
+}
+
+/* The cross, only on the row under the pointer or holding the focus. */
+.hide {
+	flex: none;
+	display: none;
+	place-items: center;
+	width: 20px;
+	height: 20px;
+	margin-inline-end: 3px;
+	padding: 0;
+	border: 0;
+	border-radius: 4px;
+	background: none;
+	color: var(--semantic-color-text-secondary, inherit);
+	cursor: pointer;
+}
+
+.pr:hover .hide,
+.pr:focus-within .hide {
+	display: grid;
+}
+
+.hide:hover {
+	background: var(--semantic-color-background-fill-ghost-neutral-active, transparent);
+	color: var(--semantic-color-text-primary, inherit);
+}
+
+.hide svg {
+	width: 11px;
+	height: 11px;
+}
+
+.more {
+	position: relative;
+	align-self: flex-start;
+	height: 24px;
+	padding: 0 8px 0 6px;
+	border: 0;
+	border-radius: 6px;
+	background: none;
+	color: var(--semantic-color-text-secondary, inherit);
+	font: inherit;
+	font-size: 12px;
+	cursor: pointer;
+}
+
+.more:hover {
+	color: var(--semantic-color-text-primary, inherit);
+}
