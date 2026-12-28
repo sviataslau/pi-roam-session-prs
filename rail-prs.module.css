@@ -22,6 +22,16 @@
 	opacity: 0.9;
 }
 
+/* Under the session's jobs (the background jobs plugin's list, right above), the two are one tree: no gap of its own,
+   and the trunk reaches up to the last job's branch (that list's 6 px margin and half a 22 px job line). */
+[data-background-jobs] + [data-session-prs] > .list {
+	margin-block-start: 0;
+}
+
+[data-background-jobs] + [data-session-prs] > .list::before {
+	inset-block-start: -17px;
+}
+
 /* With the line that shows the rest, the trunk ends at that line. */
 .list:has(> .more)::before {
 	inset-block-end: 12px;

@@ -1,5 +1,9 @@
 # Changelog
 
+## [0.1.1]
+
+- Under a session's jobs (the background jobs plugin), the pull requests continue the same tree.
+
 ## [0.1.0]
 
 - A session's pull requests listed as a tree under its row in the coding rail, each with its state's mark, number and
